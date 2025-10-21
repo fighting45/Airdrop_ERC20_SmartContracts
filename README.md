@@ -1,16 +1,19 @@
-1- npm install
+1- Run:
 
-````
+```
+npm install
+```
 
 **Configure Environment Variables**:
+
 - Copy `.env.example` to `.env`:
   ```bash
   cp .env.example .env
   ```
 - Fill in the actual values in `.env` (see Configuration Details below)
 
-
 **Update Recipient Addresses**:
+
 - Edit `addresses.json` to include the list of recipient addresses for the airdrop
 
 ## Configuration Details
@@ -24,18 +27,19 @@ The `.env` file contains sensitive information and should never be committed to 
 - `Initial Supply`: Initital supply for minting ERC20 tokens to owner address
 - `SEPOLIA_RPC_URL`: Your Sepolia RPC endpoint URL (e.g., from Infura or Alchemy).
 
-
 ### Recipient Addresses (addresses.json)
 
 The `addresses.json` file contains:
+
 - `addresses`: An array of Ethereum addresses to receive the airdrop. Maximum 1000 addresses supported.
 
 ## Usage Instructions
+
 run
 
 ```bash
 npx hardhat run scripts/deploy.js --network sepolia
-````
+```
 
 This script will:
 
