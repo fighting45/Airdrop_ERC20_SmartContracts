@@ -1,0 +1,15 @@
+# Environment variables file - NEVER commit this as it contains sensitive private keys!
+.env
+
+# Node.js dependencies folder
+node_modules/
+
+# macOS system files
+.DS_Store
+
+# Log files
+*.log
+
+# Additional environment file variations - also contain sensitive data
+.env.local
+.env.*.local
