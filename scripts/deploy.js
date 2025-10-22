@@ -1,12 +1,9 @@
 require("dotenv").config();
-const fs = require("fs");
 const { ethers } = require("hardhat");
+const fs = require("fs");
+const path = require("path");
 
 async function main() {
-  const recipients = JSON.parse(fs.readFileSync("./recipients.json")).addresses;
-  console.log("Loaded", recipients.length, "recipients");
-
-  const desiredPerRecipient = process.env.DESIRED_PER_RECIPIENT || "2";
   const initialSupply = process.env.MYTOKEN_INITIAL_SUPPLY || "10000";
 
   const [deployer] = await ethers.getSigners();
@@ -19,29 +16,25 @@ async function main() {
   console.log("Token deployed at:", token.target);
 
   // Deploy distributor
-  const Distributor = await ethers.getContractFactory("AirdropDistributor");
+  const Distributor = await ethers.getContractFactory(
+    "RandomAirdropDistributor"
+  );
   const distributor = await Distributor.deploy(token.target);
   await distributor.waitForDeployment();
   console.log("Distributor deployed at:", distributor.target);
 
-  // Fund distributor
-  const perRecipientWei = ethers.parseUnits(desiredPerRecipient, 18);
-  const totalWei = perRecipientWei * BigInt(recipients.length);
-  console.log(
-    `Funding distributor with total ${ethers.formatUnits(totalWei, 18)} tokens`
-  );
-  const tx = await token.transfer(distributor.target, totalWei);
-  await tx.wait();
+  const dir = path.join(__dirname, "../deployments");
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  const data = {
+    network: "sepolia",
+    MyToken: token.target,
+    AirdropDistributor: distributor.target,
+  };
+  fs.writeFileSync("./deployments/sepolia.json", JSON.stringify(data, null, 2));
 
-  const distBal = await token.balanceOf(distributor.target);
-  console.log("Distributor balance:", ethers.formatUnits(distBal, 18));
-
-  // Call batchAirdrop
-  console.log("Executing batchAirdrop...");
-  const tx2 = await distributor.batchAirdrop(recipients);
-  console.log(`⏳ Transaction submitted: ${tx2.hash}`);
-  const receipt = await tx2.wait();
-  console.log(`✅ Airdrop executed in block ${receipt.blockNumber}`);
+  console.log("Contracts deployed & saved:", data);
 }
 
 main().catch((err) => {

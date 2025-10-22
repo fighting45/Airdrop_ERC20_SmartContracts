@@ -23,8 +23,8 @@ npm install
 The `.env` file contains sensitive information and should never be committed to version control. It includes:
 
 - `PRIVATE_KEY`: Your Ethereum wallet private key (without the 0x prefix). Obtain this from your wallet (e.g., MetaMask).
-- `Desired per recepient `: amount to distribute
-- `Initial Supply`: Initital supply for minting ERC20 tokens to owner address
+- `AIRDROP_TOKENS `: amount of tokens to distribute randomly amongst recepients.
+- `INITIAL_SUPPLY`: Initital supply for minting ERC20 tokens to owner address.
 - `SEPOLIA_RPC_URL`: Your Sepolia RPC endpoint URL (e.g., from Infura or Alchemy).
 
 ### Recipient Addresses (addresses.json)
@@ -35,20 +35,33 @@ The `addresses.json` file contains:
 
 ## Usage Instructions
 
-run
+run the following to deploy the contracts.
 
 ```bash
 npx hardhat run scripts/deploy.js --network sepolia
 ```
 
-This script will:
+To perform random airdrop to recepient addresses run:
+
+```bash
+node scripts/airdrop.js
+```
+
+To withdraw reamining balance from the airdrop contract to the owner wallet
+
+```bash
+node scripts/withdrawRemaining.js
+```
+
+These script will:
 
 - Load your configuration
 - Connect to Sepolia
 - Deploy necessary contracts and transfer funds
 - Output the airdrop transaction hash and wait for confirmation
+- Withdraw remaining funds from the airdrop contract
 
-Expected output:
+  Expected output:
 
 ```
 Loaded x recipients

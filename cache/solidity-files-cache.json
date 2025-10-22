@@ -2,8 +2,8 @@
   "_format": "hh-sol-cache-2",
   "files": {
     "/Users/usamahassan/ProgrammxFiles/Airdrop/contracts/Airdrop.sol": {
-      "lastModificationDate": 1761052390157,
-      "contentHash": "cc2800995ed24c719e31446b9b51987e",
+      "lastModificationDate": 1761116229320,
+      "contentHash": "d633648959e42b257100ef1b6d5b5429",
       "sourceName": "contracts/Airdrop.sol",
       "solcConfig": {
         "version": "0.8.20",
@@ -37,7 +37,7 @@
         "^0.8.20"
       ],
       "artifacts": [
-        "AirdropDistributor"
+        "RandomAirdropDistributor"
       ]
     },
     "/Users/usamahassan/ProgrammxFiles/Airdrop/node_modules/@openzeppelin/contracts/access/Ownable.sol": {
